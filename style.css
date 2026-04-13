@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+    --bg-main: #fbf9f4;
+    --bg-soft: #fffdf8;
+    --ink: #1f2937;
+    --ink-soft: #475569;
+    --brand: #e11d48;
+    --brand-strong: #be123c;
+    --accent: #0ea5e9;
+    --border: #f1d3d8;
+    --shadow: 0 14px 34px rgba(31, 41, 55, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.2), transparent 35%),
+        radial-gradient(circle at 92% 16%, rgba(225, 29, 72, 0.18), transparent 32%),
+        linear-gradient(155deg, #fffefb 0%, var(--bg-main) 55%, #f7f7fb 100%);
+}
+
+.hidden {
+    display: none;
+}
+
+.view {
+    display: none;
+    min-height: 100vh;
+}
+
+.view.active {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.28s ease;
+}
+
+#view-login {
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.login-box {
+    width: min(92vw, 430px);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #ffffff;
+    backdrop-filter: blur(3px);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: var(--brand);
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.login-box p {
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+}
+
+.login-box input,
+.login-box button,
+#search-input,
+header button {
+    font: inherit;
+}
+
+.login-box input,
+#search-input {
+    width: 100%;
+    border: 1px solid #d9d9dd;
+    border-radius: 10px;
+    padding: 0.8rem 0.95rem;
+    background: #fff;
+    color: var(--ink);
+}
+
+.login-box input {
+    margin-bottom: 0.9rem;
+}
+
+.login-box button,
+header button {
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.login-box button {
+    width: 100%;
+    border-radius: 10px;
+    padding: 0.85rem;
+    background: linear-gradient(120deg, var(--brand), #fb7185);
+    color: #fff;
+    font-weight: 700;
+}
+
+.login-box button:hover,
+header button:hover {
+    transform: translateY(-1px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(31, 41, 55, 0.92);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+header h2 {
+    letter-spacing: 0.4px;
+}
+
+header button {
+    border-radius: 999px;
+    padding: 0.56rem 1rem;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem 1rem;
+    align-items: center;
+    width: min(1080px, calc(100% - 2rem));
+    margin: 1rem auto 0.2rem;
+}
+
+#result-count {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    justify-self: end;
+}
+
+.grid-container {
+    width: min(1080px, calc(100% - 2rem));
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1rem 0 2rem;
+}
+
+.poke-card {
+    background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 24px rgba(225, 29, 72, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.poke-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 26px rgba(14, 165, 233, 0.2);
+}
+
+.poke-card img {
+    width: 110px;
+    height: 110px;
+    display: block;
+    margin: 0 auto 0.6rem;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgba(31, 41, 55, 0.16));
+}
+
+.poke-card h3 {
+    text-transform: capitalize;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.poke-card p {
+    color: var(--ink-soft);
+    line-height: 1.4;
+    font-size: 0.92rem;
+    min-height: 3.6rem;
+}
+
+.poke-meta {
+    margin-top: 0.85rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0b5f86;
+    text-transform: capitalize;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 1.2rem;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.detail-container {
+    width: min(980px, calc(100% - 2rem));
+    margin: 1.5rem auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.img-wrapper,
+.info-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+}
+
+.img-wrapper {
+    text-align: center;
+}
+
+.img-wrapper img {
+    width: min(100%, 320px);
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.info-wrapper h3 {
+    margin-bottom: 0.8rem;
+    color: var(--brand);
+}
+
+.info-wrapper p {
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+.badges {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 760px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+        width: calc(100% - 1.2rem);
+        margin-top: 0.8rem;
+    }
+
+    #result-count {
+        justify-self: start;
+    }
+
+    .grid-container {
+        width: calc(100% - 1.2rem);
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .poke-card {
+        padding: 0.85rem;
+    }
+
+    .detail-container {
+        width: calc(100% - 1.2rem);
+        margin-top: 1rem;
+        grid-template-columns: 1fr;
+    }
+
+    .poke-card p {
+        min-height: 4.1rem;
+    }
+}
